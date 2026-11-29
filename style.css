@@ -1717,7 +1717,8 @@ a.pagetitle:hover { text-decoration: none; }
 /* filtered showcase — flatten hero row into simple grid */
 .showcase.filtered .show-hero-row,
 .showcase.filtered .show-hero-side,
-.showcase.filtered .show-card { display: contents; }
+.showcase.filtered .show-card,
+.showcase.filtered .show-grid-row { display: contents; }
 .showcase.filtered { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .showcase.filtered .show-proj {
   transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
