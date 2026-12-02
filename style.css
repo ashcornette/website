@@ -1755,7 +1755,7 @@ a.pagetitle:hover { text-decoration: none; }
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 0;
+  border-radius: 18px;
   border: 1px solid var(--text);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
