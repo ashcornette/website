@@ -1756,7 +1756,7 @@ a.pagetitle:hover { text-decoration: none; }
   display: block;
   overflow: hidden;
   border-radius: 18px;
-  border: 1px solid var(--text);
+  border: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .show-proj:hover {
