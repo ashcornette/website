@@ -22,27 +22,33 @@
 
   function lerp(a,b,t){return a+(b-a)*t;}
 
+  var lastT=-1;
+
   function update(){
     var y=window.scrollY;
     var t=Math.min(Math.max((y-start)/range,0),1);
     // ease-out curve for smoother feel
     t=1-Math.pow(1-t,2.5);
 
+    // skip repaint if progress hasn't meaningfully changed
+    var rounded=Math.round(t*100)/100;
+    if(rounded===lastT){ticking=false;return;}
+    lastT=rounded;
+
+    // backdrop-filter handled by CSS transition on .scrolled class
+    bar.classList.toggle("scrolled",t>0.15);
+
     if(t<=0){
-      bar.classList.remove("scrolled");
       bar.style.cssText="";
       ticking=false;
       return;
     }
-
-    bar.classList.toggle("scrolled",t>=1);
 
     var inset=lerp(0,maxInset,t);
     var top=lerp(0,12,t);
     var padV=lerp(20,10,t);
     var padH=lerp(40,28,t);
     var radius=lerp(0,980,t);
-    var blur=lerp(0,30,t);
     var bgAlpha=lerp(0,0.35,t);
     var shadow=lerp(0,0.04,t);
 
@@ -51,10 +57,8 @@
     bar.style.top=top+"px";
     bar.style.padding=padV+"px "+padH+"px";
     bar.style.borderRadius=radius+"px";
-    bar.style.background=t>0.01?"rgba(255,255,255,"+bgAlpha+")":"";
-    bar.style.WebkitBackdropFilter=t>0.01?"saturate(200%) blur("+blur+"px)":"";
-    bar.style.backdropFilter=t>0.01?"saturate(200%) blur("+blur+"px)":"";
-    bar.style.boxShadow=t>0.01?"0 1px 12px rgba(0,0,0,"+shadow+"), 0 0 0 "+lerp(0,0.5,t)+"px rgba(255,255,255,"+lerp(0,0.5,t)+") inset":"";
+    bar.style.background="rgba(255,255,255,"+bgAlpha+")";
+    bar.style.boxShadow="0 1px 12px rgba(0,0,0,"+shadow+"), 0 0 0 "+lerp(0,0.5,t)+"px rgba(255,255,255,"+lerp(0,0.5,t)+") inset";
 
     ticking=false;
   }
@@ -234,5 +238,3 @@
     target.scrollIntoView({ behavior: 'smooth' });
   });
 })();
-
-

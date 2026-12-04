@@ -61,7 +61,7 @@
         <div class="show-card">
           <div class="show-proj show-feature-hero" data-tags="brand product-design product-strategy">
             <a class="show-media" href="barely.html">
-              <video src="img/barely-notes-demo.mp4" poster="img/barely-notes-demo-poster.jpg" muted loop playsinline preload="metadata" aria-label="Barely Suite"></video>
+              <video src="img/barely-notes-demo.mp4" poster="img/barely-notes-demo-poster.jpg" muted loop playsinline preload="auto" aria-label="Barely Suite"></video>
             </a>
             <div class="show-label">
               <h2 class="show-title">Barely Suite</h2>
@@ -75,7 +75,7 @@
           <div class="show-card">
             <div class="show-proj" data-tags="ux-research product-design product-strategy">
               <a class="show-media" href="arcteryx.html">
-                <video src="img/gearbag/flow.mp4" muted loop playsinline preload="metadata" aria-label="Arc'teryx Gear Bag"></video>
+                <video src="img/gearbag/flow.mp4" poster="img/gearbag/flow-poster.jpg" muted loop playsinline preload="auto" aria-label="Arc'teryx Gear Bag"></video>
               </a>
               <div class="show-label">
                 <h2 class="show-title">Arc'teryx Gear Bag</h2>
@@ -177,14 +177,24 @@
         var vidsPaused = reducedMotion;
         var vidToggle = document.getElementById('vidToggle');
 
+        // seamless loop — reset before end to avoid blank-frame gap
+        vids.forEach(function (v) {
+          v.addEventListener('timeupdate', function () {
+            if (v.duration && v.currentTime > 0 && v.duration - v.currentTime < 0.15) {
+              v.currentTime = 0;
+            }
+          });
+        });
+
         if (vids.length && 'IntersectionObserver' in window) {
           var obs = new IntersectionObserver(function (entries) {
             if (vidsPaused) return;
             entries.forEach(function (e) {
-              if (e.isIntersecting) { safePlay(e.target); }
-              else { e.target.pause(); }
+              // play at 30% visible, only pause when fully out of view
+              if (e.intersectionRatio >= 0.3) { safePlay(e.target); }
+              else if (e.intersectionRatio === 0) { e.target.pause(); }
             });
-          }, { threshold: 0.3 });
+          }, { threshold: [0, 0.3] });
           vids.forEach(function (v) { obs.observe(v); });
         }
 

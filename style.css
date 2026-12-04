@@ -1244,6 +1244,9 @@ a:focus-visible, button:focus-visible {
   padding: 20px 40px;
   border-radius: 0;
   will-change: transform;
+  -webkit-backdrop-filter: saturate(200%) blur(0px);
+  backdrop-filter: saturate(200%) blur(0px);
+  transition: -webkit-backdrop-filter 0.4s ease, backdrop-filter 0.4s ease;
 }
 .topbar.scrolled {
   left: calc(50% - 240px);
@@ -1252,6 +1255,8 @@ a:focus-visible, button:focus-visible {
   border-radius: 980px;
   padding: 10px 28px;
   background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: saturate(200%) blur(30px);
+  backdrop-filter: saturate(200%) blur(30px);
   box-shadow: none;
   gap: 16px;
 }
@@ -1261,11 +1266,13 @@ a:focus-visible, button:focus-visible {
 }
 .pagetitle { font-family: var(--sans); font-weight: 600; letter-spacing: -0.03em; line-height: 1.02; color: var(--text); margin: 0; text-decoration: none; }
 .cursor {
-  animation: blink 1s step-end infinite;
+  animation: blink 1s ease-in-out infinite;
+  will-change: opacity;
 }
 @keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+  0%, 35% { opacity: 1; }
+  50%, 85% { opacity: 0; }
+  100% { opacity: 1; }
 }
 .pagetitle::after { content: none; }
 a.pagetitle:hover { text-decoration: none; }
@@ -1784,6 +1791,7 @@ a.pagetitle:hover { text-decoration: none; }
   background: var(--tint);
   border: none;
   border-radius: 0;
+  transform: translateZ(0);
 }
 
 /* Figma embed as featured media */
