@@ -209,9 +209,12 @@
 (function(){
   var stack = document.getElementById('deckStack');
   if (!stack) return;
-  stack.addEventListener('click', function() {
-    window.open('img/gearbag/Arcteryx%20Presentation.pdf', '_blank');
-  });
+  stack.setAttribute('tabindex', '0');
+  stack.setAttribute('role', 'button');
+  stack.setAttribute('aria-label', 'View case study deck (opens PDF)');
+  function openDeck() { window.open('img/gearbag/Arcteryx%20Presentation.pdf', '_blank'); }
+  stack.addEventListener('click', openDeck);
+  stack.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDeck(); } });
 })();
 </script>
 

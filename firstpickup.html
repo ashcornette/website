@@ -10,6 +10,7 @@
     <meta property="og:description" content="Route-matched pickup for bulky secondhand deals in Metro Vancouver.">
     <meta property="og:url" content="https://ashcornette.com/firstpickup.html">
     <meta property="og:image" content="https://ashcornette.com/img/firstpickup/deck/05%20-%20Product.png">
+    <meta property="og:image:alt" content="First Pickup — route-matched haul pickup for Marketplace deals">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://ashcornette.com/firstpickup.html">
     <link rel="icon" href="img/profile.jpg" type="image/jpeg">
@@ -362,9 +363,8 @@
           <div class="stat-item"><span class="stat-val">$28</span> of a $35 medium haul goes to the transporter, roughly 80%, earned on a trip they were making anyway.</div>
           <div class="stat-item"><span class="stat-val">$7</span> platform share, covering processing, support, and the match. Item money never enters the app.</div>
         </div>
-      </div>
 
-      <h3>Interactive prototype</h3>
+        <h3>Interactive prototype</h3>
         <p>Click through the full flow: request a haul, get matched, confirm, and track the delivery.</p>
         <div class="proto-embed">
           <iframe title="First Pickup: interactive Figma prototype"
@@ -376,21 +376,11 @@
         <p>Five screens, one haul. From size to match to booked.</p>
         <div class="flow-anim">
           <div class="flow-anim-track">
-            
-<img src="img/firstpickup/Request%20-%20Buying%20-%20What.png" alt="Step 1: What are you moving?" class="flow-anim-screen active">
-
-            
-<img src="img/firstpickup/Request%20-%20Where%20-%20Buying.png" alt="Step 2: Pickup and dropoff" class="flow-anim-screen">
-
-            
-<img src="img/firstpickup/Matches.png" alt="Step 3: Matched transporters" class="flow-anim-screen">
-
-            
-<img src="img/firstpickup/Confirm.png" alt="Step 4: Confirm booking" class="flow-anim-screen">
-
-            
-<img src="img/firstpickup/Booked.png" alt="Step 5: Booked" class="flow-anim-screen">
-
+            <img src="img/firstpickup/Request%20-%20Buying%20-%20What.png" alt="Step 1: What are you moving?" class="flow-anim-screen active">
+            <img src="img/firstpickup/Request%20-%20Where%20-%20Buying.png" alt="Step 2: Pickup and dropoff" class="flow-anim-screen">
+            <img src="img/firstpickup/Matches.png" alt="Step 3: Matched transporters" class="flow-anim-screen">
+            <img src="img/firstpickup/Confirm.png" alt="Step 4: Confirm booking" class="flow-anim-screen">
+            <img src="img/firstpickup/Booked.png" alt="Step 5: Booked" class="flow-anim-screen">
           </div>
           <div class="flow-anim-dots"></div>
         </div>
@@ -411,7 +401,7 @@
         <h3>Outcomes</h3>
 
         <div id="pieChart" style="display:flex;justify-content:center;margin:32px 0;">
-          <svg viewBox="0 0 200 200" width="240" height="240" style="transform:rotate(-90deg);">
+          <svg viewBox="0 0 200 200" width="240" height="240" role="img" aria-label="Market sizing: $9.5M total scope, $9M SAM, $270K SOM, $250K build estimate" style="transform:rotate(-90deg);">
             <circle class="pie-seg" cx="100" cy="100" r="80" fill="none" stroke="#2E9BDF" stroke-width="28"
               stroke-dasharray="0 502.65" data-dash="453.6 48.4" data-offset="0"/>
             <circle class="pie-seg" cx="100" cy="100" r="80" fill="none" stroke="#1F6B61" stroke-width="28"
@@ -640,11 +630,15 @@
 (function(){
   var stack = document.getElementById('deckStack');
   if (!stack) return;
-  stack.addEventListener('click', function() {
-    window.open('img/firstpickup/First-Pickup-case-study.pdf', '_blank');
-  });
+  stack.setAttribute('tabindex', '0');
+  stack.setAttribute('role', 'button');
+  stack.setAttribute('aria-label', 'View pitch deck (opens PDF)');
+  function openDeck() { window.open('img/firstpickup/First-Pickup-case-study.pdf', '_blank'); }
+  stack.addEventListener('click', openDeck);
+  stack.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDeck(); } });
 })();
 </script>
+<script src="contact.js"></script>
 <script src="main.js"></script>
 <script>
 (function(){

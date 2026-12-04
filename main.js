@@ -171,6 +171,7 @@
   var buttons = [].slice.call(tagsContainer.querySelectorAll('.t'));
   var projs = [].slice.call(showcase.querySelectorAll('.show-proj[data-tags]'));
   var active = null;
+  var filterTimer = null;
 
   function moveSlider(btn) {
     var containerRect = tagsContainer.getBoundingClientRect();
@@ -195,12 +196,14 @@
     buttons.forEach(function(b) {
       var match = isAll ? b.getAttribute('data-filter') === 'all' : b.getAttribute('data-filter') === filter;
       b.classList.toggle('active', match);
+      b.setAttribute('aria-selected', match ? 'true' : 'false');
       if (match) moveSlider(b);
     });
     showcase.style.opacity = '0';
     showcase.style.transform = 'translateY(6px)';
     showcase.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
-    setTimeout(function() {
+    if (filterTimer) clearTimeout(filterTimer);
+    filterTimer = setTimeout(function() {
       if (isAll) { showcase.classList.remove('filtered'); }
       else { showcase.classList.add('filtered'); }
       projs.forEach(function(p) {
@@ -225,6 +228,29 @@
       else { active = filter; applyFilter(filter); }
     });
   });
+})();
+
+/* testimonial carousel — shared across index + inquiry */
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.testimonial-slide'));
+  var prev = document.getElementById('testimonialPrev');
+  var next = document.getElementById('testimonialNext');
+  if (slides.length < 2 || !prev || !next) return;
+  var current = 0;
+  var timer;
+
+  function goTo(i) {
+    slides[current].classList.remove('active');
+    current = (i + slides.length) % slides.length;
+    slides[current].classList.add('active');
+  }
+
+  function startAuto() { timer = setInterval(function() { goTo(current + 1); }, 8000); }
+  function resetAuto() { clearInterval(timer); startAuto(); }
+
+  prev.addEventListener('click', function() { goTo(current - 1); resetAuto(); });
+  next.addEventListener('click', function() { goTo(current + 1); resetAuto(); });
+  startAuto();
 })();
 
 /* smooth scroll only for anchor links (not browser restore) */

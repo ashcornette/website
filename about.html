@@ -258,7 +258,7 @@
       
 <img src="" alt="" id="lightboxImg">
 
-      <button class="lightbox-close" id="lightboxClose">&times;</button>
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
     </div>
 
     <footer class="workfoot">
@@ -271,24 +271,38 @@
       </span>
     </footer>
 
-    <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
   <script>
 (function(){
   var lb=document.getElementById("lightbox");
   var lbImg=document.getElementById("lightboxImg");
   var lbClose=document.getElementById("lightboxClose");
   if(!lb)return;
+  function openLb(img){
+    lbImg.src=img.src;
+    lbImg.alt=img.alt;
+    lb.classList.add("open");
+    lbClose.focus();
+    document.addEventListener("keydown",lbKey);
+  }
+  function closeLb(){
+    lb.classList.remove("open");
+    document.removeEventListener("keydown",lbKey);
+  }
+  function lbKey(e){
+    if(e.key==="Escape")closeLb();
+    if(e.key==="Tab"){e.preventDefault();lbClose.focus();}
+  }
   document.querySelectorAll(".scatter-img").forEach(function(img){
-    img.addEventListener("click",function(){
-      lbImg.src=img.src;
-      lbImg.alt=img.alt;
-      lb.classList.add("open");
-    });
+    img.setAttribute("tabindex","0");
+    img.setAttribute("role","button");
+    img.addEventListener("click",function(){openLb(img);});
+    img.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb(img);}});
   });
-  lbClose.addEventListener("click",function(){lb.classList.remove("open");});
-  lb.addEventListener("click",function(e){if(e.target===lb)lb.classList.remove("open");});
+  lbClose.addEventListener("click",closeLb);
+  lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
 })();
 </script>
+<script src="contact.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

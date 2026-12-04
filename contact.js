@@ -174,7 +174,7 @@
     function onEsc(e) { if (e.key === 'Escape') dismiss(); }
 
     // let people leave early rather than wait out the timer
-    ackEl.addEventListener('click', dismiss);
+    ackEl.onclick = dismiss;
     document.addEventListener('keydown', onEsc);
 
     ackTimer = setTimeout(dismiss, 1500);

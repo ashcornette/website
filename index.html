@@ -52,7 +52,7 @@
       <h1 class="hero-title">Ash Cornette</h1>
       <p class="tagline">Brand &amp; Product Design. Vancouver, BC.</p>
       <p class="intro-line">From strategy to shipped product.</p>
-      <div class="hero-tags"><div class="hero-tags-pill" id="heroTags"><span class="slider" id="tagSlider"></span><button class="t active" data-filter="all">All</button><button class="t" data-filter="brand">Brand</button><button class="t" data-filter="product-design">Product Design</button><button class="t" data-filter="ux-research">UX/UI</button></div></div>
+      <div class="hero-tags"><div class="hero-tags-pill" id="heroTags" role="tablist" aria-label="Filter projects"><span class="slider" id="tagSlider"></span><button class="t active" data-filter="all" role="tab" aria-selected="true">All</button><button class="t" data-filter="brand" role="tab" aria-selected="false">Brand</button><button class="t" data-filter="product-design" role="tab" aria-selected="false">Product Design</button><button class="t" data-filter="ux-research" role="tab" aria-selected="false">UX/UI</button></div></div>
 
       <!-- ── Apple-style feature grid ── -->
       <div class="showcase" id="showcase">
@@ -61,7 +61,7 @@
         <div class="show-card">
           <div class="show-proj show-feature-hero" data-tags="brand product-design product-strategy">
             <a class="show-media" href="barely.html">
-              <video src="img/barely-notes-demo.mp4" poster="img/barely-notes-demo-poster.jpg" muted loop playsinline preload="auto" aria-label="Barely Suite"></video>
+              <video src="img/barely-notes-demo.mp4" poster="img/barely-notes-demo-poster.jpg" muted loop playsinline preload="metadata" aria-label="Barely Suite"></video>
             </a>
             <div class="show-label">
               <h2 class="show-title">Barely Suite</h2>
@@ -75,7 +75,7 @@
           <div class="show-card">
             <div class="show-proj" data-tags="ux-research product-design product-strategy">
               <a class="show-media" href="arcteryx.html">
-                <video src="img/gearbag/flow.mp4" poster="img/gearbag/flow-poster.jpg" muted loop playsinline preload="auto" aria-label="Arc'teryx Gear Bag"></video>
+                <video src="img/gearbag/flow.mp4" poster="img/gearbag/flow-poster.jpg" muted loop playsinline preload="metadata" aria-label="Arc'teryx Gear Bag"></video>
               </a>
               <div class="show-label">
                 <h2 class="show-title">Arc'teryx Gear Bag</h2>
@@ -87,7 +87,7 @@
           <div class="show-card">
             <div class="show-proj" data-tags="ux-research product-design product-strategy">
               <a class="show-media" href="firstpickup.html">
-                <img src="img/firstpickup/deck/05%20-%20Product.png" alt="First Pickup" loading="lazy">
+                <img src="img/firstpickup/deck/05%20-%20Product.png" alt="First Pickup — route-matched pickup for bulky secondhand deals" loading="lazy">
               </a>
               <div class="show-label">
                 <h2 class="show-title">First Pickup</h2>
@@ -102,7 +102,7 @@
           <div class="show-card">
             <div class="show-proj" data-tags="brand website product-strategy">
               <a class="show-media" href="complexbreaks.html">
-                <img src="img/complexbreaks/complexbreaks-elephant-graveyard.jpeg" alt="Complex Breaks" loading="lazy">
+                <img src="img/complexbreaks/complexbreaks-elephant-graveyard.jpeg" alt="Complex Breaks — breaking crew performing at Elephant Graveyard" loading="lazy">
               </a>
               <div class="show-label">
                 <h2 class="show-title">Complex Breaks</h2>
@@ -114,7 +114,7 @@
           <div class="show-card">
             <div class="show-proj" data-tags="brand website product-strategy">
               <a class="show-media" href="ourocollective.html">
-                <img src="img/ourocollective/ouro-preview.jpg" alt="OURO Collective" loading="lazy">
+                <img src="img/ourocollective/ouro-preview.jpg" alt="OURO Collective — dance collective brand and website" loading="lazy">
               </a>
               <div class="show-label">
                 <h2 class="show-title">OURO Collective</h2>
@@ -135,9 +135,9 @@
         </div>
       </section>
 
-      <div class="testimonial-carousel reveal" id="testimonialCarousel">
+      <div class="testimonial-carousel reveal" id="testimonialCarousel" role="region" aria-roledescription="carousel" aria-label="Testimonials">
         <button class="testimonial-arrow testimonial-prev" id="testimonialPrev" aria-label="previous quote"></button>
-        <div class="testimonial-track">
+        <div class="testimonial-track" aria-live="polite">
           <blockquote class="testimonial-slide active">
             <p>"We had years of content and no clear direction. Ash gathered what mattered, cut the rest, and it connected."</p>
             <cite>OURO Collective</cite>
@@ -152,18 +152,19 @@
 
       <a class="pill reveal" href="inquiry.html" style="display:block;width:fit-content;margin:48px auto 0;">Get in touch</a>
 
-      <footer class="workfoot reveal">
-        <span>© <span id="yr"></span></span>
-        <span class="foot-right">
-          <a class="foot-social" href="https://usebarely.com" target="_blank" rel="noopener noreferrer">Apps</a>
-          <a class="foot-social" href="https://instagram.com/complexash" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a class="foot-social" href="https://www.linkedin.com/in/ashcornette/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="#main" class="scroll-top" aria-label="scroll to top">↑</a>
-        </span>
-      </footer>
       </div>
     </main>
     </div>
+
+    <footer class="workfoot reveal">
+      <span>© <span id="yr">2026</span></span>
+      <span class="foot-right">
+        <a class="foot-social" href="https://usebarely.com" target="_blank" rel="noopener noreferrer">Apps</a>
+        <a class="foot-social" href="https://instagram.com/complexash" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="foot-social" href="https://www.linkedin.com/in/ashcornette/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#main" class="scroll-top" aria-label="scroll to top">↑</a>
+      </span>
+    </footer>
 
     <script>
       (function () {
@@ -175,7 +176,6 @@
         var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var vids = [].slice.call(document.querySelectorAll('.show-media video'));
         var vidsPaused = reducedMotion;
-        var vidToggle = document.getElementById('vidToggle');
 
         // seamless loop — reset before end to avoid blank-frame gap
         vids.forEach(function (v) {
@@ -198,16 +198,6 @@
           vids.forEach(function (v) { obs.observe(v); });
         }
 
-        if (vidToggle) {
-          if (reducedMotion) { vidToggle.textContent = '▶'; vidToggle.setAttribute('aria-label', 'play all videos'); }
-          vidToggle.addEventListener('click', function () {
-            vidsPaused = !vidsPaused;
-            vidToggle.textContent = vidsPaused ? '▶' : '❚❚';
-            vidToggle.setAttribute('aria-label', vidsPaused ? 'play all videos' : 'pause all videos');
-            vids.forEach(function (v) { if (vidsPaused) v.pause(); });
-          });
-        }
-
         // scroll reveal
         var reveals = [].slice.call(document.querySelectorAll('.reveal'));
         if (reveals.length && 'IntersectionObserver' in window && !reducedMotion) {
@@ -228,34 +218,5 @@
     </script>
     <script src="contact.js"></script>
 <script src="main.js"></script>
-<script>
-(function(){
-  var slides = [].slice.call(document.querySelectorAll('.testimonial-slide'));
-  var prev = document.getElementById('testimonialPrev');
-  var next = document.getElementById('testimonialNext');
-  if (slides.length < 2 || !prev || !next) return;
-  var current = 0;
-  var timer;
-
-  function goTo(i) {
-    slides[current].classList.remove('active');
-    current = (i + slides.length) % slides.length;
-    slides[current].classList.add('active');
-  }
-
-  function startAuto() {
-    timer = setInterval(function() { goTo(current + 1); }, 8000);
-  }
-
-  function resetAuto() {
-    clearInterval(timer);
-    startAuto();
-  }
-
-  prev.addEventListener('click', function() { goTo(current - 1); resetAuto(); });
-  next.addEventListener('click', function() { goTo(current + 1); resetAuto(); });
-  startAuto();
-})();
-</script>
 </body>
 </html>
