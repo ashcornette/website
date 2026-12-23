@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#eeedea" id="themeColor" />
+    <meta name="description" content="Accessibility case study: WCAG 2.1 AA audit and remediation of ashcornette.com. Before, test, after.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ash cornette · accessibility audit">
+    <meta property="og:description" content="I audited my own portfolio site for WCAG 2.1 AA. Here is what I found and fixed.">
+    <meta property="og:url" content="https://ashcornette.com/accessibility.html">
+    <meta property="og:image" content="https://ashcornette.com/img/cambie.jpg">
+    <meta property="og:image:alt" content="Accessibility audit case study by Ash Cornette">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://ashcornette.com/accessibility.html">
+    <link rel="icon" href="img/profile.jpg" type="image/jpeg">
+    <link rel="apple-touch-icon" href="img/profile.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>ash cornette · accessibility audit</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap">
+    <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Accessibility Audit — ashcornette.com",
+      "description": "WCAG 2.1 AA audit and remediation of a portfolio site, documented as a before-test-after case study.",
+      "creator": { "@type": "Person", "name": "Ash Cornette", "url": "https://ashcornette.com" },
+      "dateCreated": "2026",
+      "url": "https://ashcornette.com/accessibility.html",
+      "keywords": ["Accessibility", "WCAG 2.1", "ARIA", "VoiceOver", "Keyboard Navigation", "Front-end"]
+    }
+    </script>
+  </head>
+  <body class="doc">
+    <a class="skip-link" href="#main">skip to content</a>
+    <div class="topbar">
+      <a class="pagetitle" href="index.html">Ash<span class="cursor">_</span></a>
+        <button class="hamburger" id="menuToggle" type="button" aria-label="toggle menu">=</button>
+        <div class="topbar-right" id="topbarMenu">
+        <a class="topbar-link" href="https://usebarely.com" target="_blank" rel="noopener noreferrer">Apps</a>
+        <a class="topbar-link" href="about.html">Bio</a>
+        <a class="topbar-link" href="mailto:hello@ashcornette.com">Contact</a>
+      </div>
+    </div>
+
+    <nav class="case-aside" id="caseAside" role="navigation" aria-label="Section navigation"><ul>
+      <li><a href="#why">Why</a></li>
+      <li><a href="#before">Before</a></li>
+      <li><a href="#test">Test</a></li>
+      <li><a href="#after">After</a></li>
+      <li><a href="#verification">Verification</a></li>
+      <li><a href="#lessons">Lessons</a></li>
+    </ul></nav>
+
+    <main id="main" tabindex="-1">
+      <div class="case-hero">
+        <div class="case-hero-inner">
+          <div class="case-nav">
+            <a href="index.html" class="back-link" aria-label="back">Back</a>
+            <div class="case-tags"><span class="t">Accessibility</span><span class="t">WCAG 2.1</span><span class="t">Front-end</span></div>
+          </div>
+          <h1>Testing My Own Work</h1>
+          <p class="role">A <strong><em>WCAG 2.1 AA audit</em></strong> of my own portfolio site. I found the issues, fixed them, and verified every change with VoiceOver and keyboard.</p>
+
+          <div class="meta">
+            <span>Accessibility audit &amp; remediation</span>
+            <span>Self-initiated</span>
+            <span>December 2026</span>
+          </div>
+
+          <div class="stats" style="grid-template-columns:1fr 1fr 1fr;">
+            <div class="stat-item"><span class="stat-val">10</span> issues found across 14 pages</div>
+            <div class="stat-item"><span class="stat-val">3</span> were WCAG AA failures</div>
+            <div class="stat-item"><span class="stat-val">0</span> remain after remediation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHY -->
+      <div class="section">
+        <div class="section-num" id="why">Why</div>
+        <p>I built this site over six months. I used semantic HTML, focus-visible outlines, and reduced-motion queries from the start. I assumed it was accessible.</p>
+        <p>Then I tested it properly. <strong><em>VoiceOver, keyboard-only, contrast measurement.</em></strong> The page that asks people to contact me had three AA failures. Good defaults are not the same as tested compliance.</p>
+        <div class="pull">The site I built to show my work had three AA failures I had never tested for.</div>
+      </div>
+
+      <!-- BEFORE -->
+      <div class="section">
+        <div class="section-num" id="before">Before</div>
+        <p>I tested with <strong><em>VoiceOver</em></strong>, <strong><em>keyboard-only navigation</em></strong>, heading structure inspection, and contrast measurement. Here is what I found.</p>
+
+        <h2>AA failures</h2>
+        <div class="compare">
+          <div class="compare-header"><span>issue</span><span>WCAG criterion</span></div>
+          <div class="compare-row"><span>Inquiry form inputs had no labels. VoiceOver announced empty text fields.</span><span>1.3.1 Info and Relationships, 3.3.2 Labels</span></div>
+          <div class="compare-row"><span>Focus outline explicitly removed on form inputs. Keyboard users could not see which field was active.</span><span>2.4.7 Focus Visible</span></div>
+          <div class="compare-row"><span>"Send Inquiry" was an anchor styled as a button. Screen readers announced "link" instead of "button".</span><span>1.3.1 Info and Relationships</span></div>
+        </div>
+
+        <h2>Other issues</h2>
+        <div class="compare">
+          <div class="compare-header"><span>issue</span><span>impact</span></div>
+          <div class="compare-row"><span>Skip link scrolled the page but focus jumped back to the logo on the next Tab press.</span><span>Keyboard users lost their place on every page.</span></div>
+          <div class="compare-row"><span>Testimonial carousel auto-played every 8 seconds with no pause button.</span><span>WCAG 2.2.2 Pause, Stop, Hide.</span></div>
+          <div class="compare-row"><span>Headings jumped from H1 to H3 on every case study page.</span><span>Screen reader heading navigation skipped a level.</span></div>
+          <div class="compare-row"><span>Hamburger menu button had no aria-expanded attribute.</span><span>Screen readers could not tell whether the menu was open.</span></div>
+          <div class="compare-row"><span>Testimonial carousel: VoiceOver read both quotes at once because inactive slides used opacity:0, not aria-hidden.</span><span>Screen reader users heard content that was not visible.</span></div>
+          <div class="compare-row"><span>Project cards: the link only wrapped the image, not the title or description. VoiceOver users had to navigate backwards to activate the link.</span><span>Sighted click target did not match assistive tech target.</span></div>
+          <div class="compare-row"><span>Muted text (#767673) and SAM chart label (#2E9BDF) failed AA contrast on the site background.</span><span>Text hard to read for low-vision users.</span></div>
+        </div>
+      </div>
+
+      <!-- TEST -->
+      <div class="section">
+        <div class="section-num" id="test">Test</div>
+        <p>Four methods, all manual. Automated scanners catch about 30% of accessibility issues. The rest require a human operating the interface the way a disabled user would.</p>
+
+        <div class="stats" style="grid-template-columns:1fr 1fr;">
+          <div class="stat-item"><span class="stat-val">VoiceOver</span> Navigated every page with Cmd+F5. Checked link announcements, heading rotor, form labels, carousel behaviour, and aria-expanded state.</div>
+          <div class="stat-item"><span class="stat-val">Keyboard</span> Tabbed through all 14 pages without a mouse. Tested skip link, focus indicators, carousel controls, form submission, and modal focus traps.</div>
+          <div class="stat-item"><span class="stat-val">DOM validation</span> Ran heading hierarchy checks across all pages. Verified no levels skipped after fixes.</div>
+          <div class="stat-item"><span class="stat-val">Contrast</span> Measured every text colour against the background. Adjusted --muted and chart colours to meet 4.5:1 AA minimum.</div>
+        </div>
+      </div>
+
+      <!-- AFTER -->
+      <div class="section">
+        <div class="section-num" id="after">After</div>
+        <p>Ten fixes across 11 files. Each one traces directly to a test failure.</p>
+
+        <h2>What changed</h2>
+        <div class="compare">
+          <div class="compare-header"><span>before</span><span>after</span></div>
+          <div class="compare-row"><span>Form inputs with no labels</span><span>Each input wrapped in a label element with sr-only question text</span></div>
+          <div class="compare-row"><span>outline: none on form focus</span><span>2px solid outline with 2px offset, matching site-wide focus style</span></div>
+          <div class="compare-row"><span>Send Inquiry as &lt;a href="#"&gt;</span><span>&lt;button type="button"&gt; with mailto via JS</span></div>
+          <div class="compare-row"><span>Skip link lost focus after scroll</span><span>Target gets tabindex="-1" and focus({ preventScroll: true })</span></div>
+          <div class="compare-row"><span>Carousel auto-play, no pause</span><span>Auto-play removed. Manual arrows only.</span></div>
+          <div class="compare-row"><span>H1 to H3 on case studies</span><span>All pages follow H1, H2, H3 with no skipped levels</span></div>
+          <div class="compare-row"><span>Menu button: no expanded state</span><span>aria-expanded toggles between true and false</span></div>
+          <div class="compare-row"><span>Carousel reads both slides</span><span>Inactive slides get aria-hidden="true", toggled on navigation</span></div>
+          <div class="compare-row"><span>Project cards: image-only link</span><span>Entire card is one &lt;a&gt;. Images decorative (alt=""). Heading provides link name.</span></div>
+          <div class="compare-row"><span>--muted #767673, SAM #2E9BDF</span><span>--muted #6b6b68 (4.6:1), SAM #1a73b5 (5.2:1)</span></div>
+        </div>
+      </div>
+
+      <!-- VERIFICATION -->
+      <div class="section">
+        <div class="section-num" id="verification">Verification</div>
+        <div class="stats" style="grid-template-columns:1fr 1fr 1fr;">
+          <div class="stat-item"><span class="stat-val">14 / 14</span> pages pass heading hierarchy check</div>
+          <div class="stat-item"><span class="stat-val">0</span> AA contrast failures remain</div>
+          <div class="stat-item"><span class="stat-val">0</span> auto-playing content without user control</div>
+        </div>
+        <p>VoiceOver reads one testimonial at a time. Skip link holds focus. Form fields announce their labels. The menu button says "expanded" and "collapsed". Every card is a single tab stop with the project name as its accessible name.</p>
+      </div>
+
+      <!-- LESSONS -->
+      <div class="section">
+        <div class="section-num" id="lessons">Lessons</div>
+        <h2>Writing semantic HTML is not the same as testing it</h2>
+        <p>I used landmarks, aria-labels, and focus-visible from day one. The form still had three AA failures because I never tabbed through it with a screen reader. Good defaults are not a substitute for testing.</p>
+        <h2>Opacity is not hiding</h2>
+        <p>Setting opacity to zero hides content visually. VoiceOver ignores opacity entirely. If a screen reader should not read something, it needs aria-hidden or display:none.</p>
+        <h2>Automated tools find the easy stuff</h2>
+        <p>A scanner would have caught the contrast issues and maybe the missing labels. It would not have caught the skip link losing focus, the carousel announcing two quotes, or the card link target mismatch. Manual testing with assistive tech found all three.</p>
+      </div>
+
+      <p style="max-width:65ch;margin:0 auto 32px;">Keyboard and screen reader testing is part of how I work now, not a one-off audit. Every page I ship gets tabbed through and read aloud before it goes live.</p>
+
+      <div class="pull">The site I was using to show I understood accessibility had failures I had never tested for. Now it does not.</div>
+
+      <a href="barely.html" class="next-project"><div><div class="next-project-label">Next project</div><div class="next-project-title">Barely Suite</div></div><span class="next-project-arrow">&rarr;</span></a>
+    </main>
+
+    <footer class="workfoot">
+      <a class="pagetitle" href="index.html">Ash Cornette</a>
+      <span class="foot-right">
+        <a class="foot-social" href="https://usebarely.com" target="_blank" rel="noopener noreferrer">Apps</a>
+        <a class="foot-social" href="https://instagram.com/complexash" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="foot-social" href="https://www.linkedin.com/in/ashcornette/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#main" class="scroll-top" aria-label="scroll to top">&uarr;</a>
+      </span>
+    </footer>
+
+    <script src="contact.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
