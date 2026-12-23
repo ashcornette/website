@@ -1911,3 +1911,7 @@ a.pagetitle:hover { text-decoration: none; }
   }
   .website .cursor { animation: none; opacity: 1; }
 }
+
+.show-label, .work .show-label {
+  background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.7) 16px) !important;
+}
