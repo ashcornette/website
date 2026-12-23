@@ -44,11 +44,11 @@
       <div class="testimonial-carousel" id="testimonialCarousel" role="region" aria-roledescription="carousel" aria-label="Testimonials">
         <button class="testimonial-arrow testimonial-prev" id="testimonialPrev" aria-label="previous quote"></button>
         <div class="testimonial-track" aria-live="polite">
-          <blockquote class="testimonial-slide active">
+          <blockquote class="testimonial-slide active" aria-hidden="false">
             <p>"We had years of content and no clear direction. Ash gathered what mattered, cut the rest, and it connected."</p>
             <cite>OURO Collective</cite>
           </blockquote>
-          <blockquote class="testimonial-slide">
+          <blockquote class="testimonial-slide" aria-hidden="true">
             <p>"The Favorite option on the Arc'teryx app doesn't serve anything. Most of the time I just tell people to go to the website."</p>
             <cite>Arc'teryx employee</cite>
           </blockquote>
@@ -105,11 +105,11 @@ function labelFor(id, v){
 /* ---- One control renderer per question ---- */
 function controlHTML(item){
   if (item.type === 'textarea'){
-    return `<div class="field"><textarea class="in" data-id="${item.id}" rows="4" placeholder="${item.placeholder||''}">${answers[item.id]||''}</textarea></div>`;
+    return `<div class="field"><label><span class="sr-only">${item.q}</span><textarea class="in" data-id="${item.id}" rows="4" placeholder="${item.placeholder||''}">${answers[item.id]||''}</textarea></label></div>`;
   }
   if (item.type === 'text'){
     const val = (answers[item.id]||'').replace(/"/g,'&quot;');
-    return `<div class="field"><input class="in" data-id="${item.id}" type="text" placeholder="${item.placeholder||''}" value="${val}"></div>`;
+    return `<div class="field"><label><span class="sr-only">${item.q}</span><input class="in" data-id="${item.id}" type="text" placeholder="${item.placeholder||''}" value="${val}"></label></div>`;
   }
   const chosen = item.type === 'multi' ? (answers[item.id]||[]) : answers[item.id];
   return `
@@ -186,21 +186,19 @@ function render(){
     </div>
 
     <div class="cta">
-      <a class="pill" href="#">Send Inquiry</a>
+      <button type="button" class="pill">Send Inquiry</button>
     </div>`;
 
   bindControls(app);
-  const send = app.querySelector('.cta a');
-  send.href = buildMailto();
+  const send = app.querySelector('.cta button');
   send.addEventListener('click', function(e){
     // Validate: at least one question answered
     if (answered().length === 0) {
-      e.preventDefault();
       var first = app.querySelector('.opt, .in');
       if (first) first.focus();
       return;
     }
-    this.href = buildMailto();
+    window.location.href = buildMailto();
     // POST data to Worker (fire-and-forget, doesn't block mailto)
     const payload = {};
     QUESTIONS.forEach(function(item){

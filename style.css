@@ -428,6 +428,7 @@ footer a:hover { color: var(--text); text-decoration: none; }
   transition: top 0.15s ease;
 }
 .skip-link:focus { top: 8px; text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px;
 }
@@ -435,7 +436,8 @@ a:focus-visible, button:focus-visible {
   outline: 2px solid var(--bg); outline-offset: -2px; border-radius: 980px;
 }
 .pill:focus-visible { outline-offset: 4px; border-radius: 980px; }
-.show-proj a:focus-visible { outline-offset: -3px; }
+a.show-proj { color: inherit; text-decoration: none; }
+a.show-proj:focus-visible { outline-offset: -3px; }
 .next-project:focus-visible { outline-offset: 4px; border-radius: 18px; }
 .case-aside a:focus-visible { outline-offset: 2px; border-radius: 4px; }
 
@@ -565,10 +567,10 @@ a:focus-visible, button:focus-visible {
   .overview-split { grid-template-columns: 1fr; }
 }
 
-.doc .section h3 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.005em; margin-top: 56px; margin-bottom: 20px; }
-.doc .section h3:first-child { margin-top: 0; }
-.doc .section h3::after { content: none; }
-.doc .section h4 { font-family: var(--mono); font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); margin-top: 36px; margin-bottom: 12px; }
+.doc .section h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.005em; margin-top: 56px; margin-bottom: 20px; }
+.doc .section h2:first-child { margin-top: 0; }
+.doc .section h2::after { content: none; }
+.doc .section h3 { font-family: var(--mono); font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); margin-top: 36px; margin-bottom: 12px; }
 .doc .section p { font-size: var(--fs-base); color: var(--text); line-height: 1.75; margin-bottom: 14px; max-width: 65ch; }
 @media (max-width: 768px) { .doc .section p { max-width: 100%; } }
 .doc .section p:last-child { margin-bottom: 0; }
@@ -1100,7 +1102,7 @@ a:focus-visible, button:focus-visible {
 .website .contact-grid .review-item:last-child { grid-column: 1 / -1; }
 .website .contact-grid label.recap-q { display: block; }
 .website .intake-err { font-size: var(--fs-sm); color: var(--negative); margin: 10px 0 0; }
-.website .field .in:focus-visible { outline: none; }
+.website .field .in:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 4px; }
 
 /* intake — full-width single column */
 .website .review {

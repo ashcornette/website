@@ -3,8 +3,9 @@
   var btn=document.getElementById("menuToggle");
   var menu=document.getElementById("topbarMenu");
   if(!btn||!menu) return;
-  function closeMenu(){menu.classList.remove("open");document.body.style.overflow="";document.documentElement.style.overflow="";document.body.style.position="";document.body.style.width="";btn.textContent="=";}
-  function openMenu(){menu.classList.add("open");document.body.style.overflow="hidden";document.documentElement.style.overflow="hidden";document.body.style.position="fixed";document.body.style.width="100%";var tc=document.getElementById("themeColor");if(tc)tc.content="#eeedea";btn.textContent="✕";}
+  btn.setAttribute("aria-expanded","false");
+  function closeMenu(){menu.classList.remove("open");document.body.style.overflow="";document.documentElement.style.overflow="";document.body.style.position="";document.body.style.width="";btn.textContent="=";btn.setAttribute("aria-expanded","false");}
+  function openMenu(){menu.classList.add("open");document.body.style.overflow="hidden";document.documentElement.style.overflow="hidden";document.body.style.position="fixed";document.body.style.width="100%";var tc=document.getElementById("themeColor");if(tc)tc.content="#eeedea";btn.textContent="✕";btn.setAttribute("aria-expanded","true");}
   btn.addEventListener("click",function(e){e.stopPropagation();menu.classList.contains("open")?closeMenu():openMenu();});
   document.addEventListener("click",function(e){if(menu.classList.contains("open")&&!menu.contains(e.target)&&e.target!==btn){closeMenu();}});
 })();
@@ -237,20 +238,17 @@
   var next = document.getElementById('testimonialNext');
   if (slides.length < 2 || !prev || !next) return;
   var current = 0;
-  var timer;
 
   function goTo(i) {
     slides[current].classList.remove('active');
+    slides[current].setAttribute('aria-hidden', 'true');
     current = (i + slides.length) % slides.length;
     slides[current].classList.add('active');
+    slides[current].setAttribute('aria-hidden', 'false');
   }
 
-  function startAuto() { timer = setInterval(function() { goTo(current + 1); }, 8000); }
-  function resetAuto() { clearInterval(timer); startAuto(); }
-
-  prev.addEventListener('click', function() { goTo(current - 1); resetAuto(); });
-  next.addEventListener('click', function() { goTo(current + 1); resetAuto(); });
-  startAuto();
+  prev.addEventListener('click', function() { goTo(current - 1); });
+  next.addEventListener('click', function() { goTo(current + 1); });
 })();
 
 /* smooth scroll only for anchor links (not browser restore) */
@@ -262,5 +260,7 @@
     if (!target) return;
     e.preventDefault();
     target.scrollIntoView({ behavior: 'smooth' });
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
   });
 })();
