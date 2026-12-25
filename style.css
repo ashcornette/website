@@ -416,7 +416,7 @@ footer a:hover { color: var(--text); text-decoration: none; }
 .next-project:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-decoration: none; }
 .next-project-label { font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
 .next-project-title { font-size: var(--fs-md); font-weight: 500; }
-.next-project-arrow { font-size: 24px; color: var(--muted); }
+.next-project-arrow { font-size: 24px; color: var(--text); }
 
 /* accessibility */
 .skip-link {
@@ -440,6 +440,7 @@ a.show-proj:focus-visible { outline-offset: -3px; }
 .case-aside a:focus-visible { outline-offset: 2px; border-radius: 4px; }
 
 .meta .status, .status { color: var(--accent); }
+.meta .status a, a.status { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ══════════════════════════════════════════════════════════════════════
    7. .doc — content pages + case-study kit
@@ -600,7 +601,7 @@ a.show-proj:focus-visible { outline-offset: -3px; }
   color: var(--muted);
   font-style: normal;
 }
-.doc .section a:not(.pill) { color: var(--accent); }
+.doc .section a:not(.pill) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .doc .section ul { list-style: none; font-size: var(--fs-base); color: var(--text); line-height: 1.75; margin-bottom: 14px; max-width: 65ch; }
 @media (max-width: 768px) { .doc .section ul { max-width: 100%; } }
 .doc .section ul li { padding: 3px 0; }
@@ -1653,7 +1654,7 @@ a.pagetitle:hover { text-decoration: none; }
   z-index: 1;
 }
 .work .hero-tags .t:hover { color: var(--text); }
-.work .hero-tags .t.active { color: var(--bg); }
+.work .hero-tags .t.active { color: var(--bg); background: var(--text); }
 @media screen and (max-width: 600px) {
   .work .hero-tags { justify-content: center; }
   .work .hero-tags-pill { border-radius: 980px; }

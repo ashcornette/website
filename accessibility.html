@@ -29,7 +29,7 @@
       "creator": { "@type": "Person", "name": "Ash Cornette", "url": "https://ashcornette.com" },
       "dateCreated": "2026",
       "url": "https://ashcornette.com/accessibility.html",
-      "keywords": ["Accessibility", "WCAG 2.1", "ARIA", "VoiceOver", "Keyboard Navigation", "Front-end"]
+      "keywords": ["Accessibility", "WCAG 2.1", "ARIA", "VoiceOver", "Keyboard Navigation", "Front-end", "axe-core", "WAVE"]
     }
     </script>
   </head>
@@ -51,6 +51,7 @@
       <li><a href="#test">Test</a></li>
       <li><a href="#after">After</a></li>
       <li><a href="#verification">Verification</a></li>
+      <li><a href="#automated">Automated</a></li>
       <li><a href="#lessons">Lessons</a></li>
     </ul></nav>
 
@@ -67,12 +68,13 @@
           <div class="meta">
             <span>Accessibility audit &amp; remediation</span>
             <span>Self-initiated</span>
-            <span>September 2026</span>
+            <span>September – December 2026</span>
           </div>
 
-          <div class="stats" style="grid-template-columns:1fr 1fr;">
-            <div class="stat-item"><span class="stat-val">10</span> issues found across 14 pages</div>
-            <div class="stat-item"><span class="stat-val">1.3.1, 1.4.3, 2.2.2, 2.4.7</span> WCAG criteria failed</div>
+          <div class="stats" style="grid-template-columns:1fr 1fr 1fr;">
+            <div class="stat-item"><span class="stat-val">10</span> issues found manually across 14 pages</div>
+            <div class="stat-item"><span class="stat-val">4</span> additional issues caught by axe-core and HTML_CodeSniffer</div>
+            <div class="stat-item"><span class="stat-val">1.2.2, 1.3.1, 1.4.1, 1.4.3, 2.2.2, 2.4.7</span> WCAG criteria addressed</div>
           </div>
         </div>
       </div>
@@ -114,20 +116,22 @@
       <!-- TEST -->
       <div class="section">
         <div class="section-num" id="test">Test</div>
-        <p>Four methods. Automated scanners catch <a href="https://www.gov.uk/service-manual/helping-people-to-use-your-service/testing-for-accessibility" target="_blank" rel="noopener noreferrer">about 30%</a> of accessibility issues. The rest require a human operating the interface the way a disabled user would.</p>
+        <p>Six methods. Automated scanners catch <a href="https://www.gov.uk/service-manual/helping-people-to-use-your-service/testing-for-accessibility" target="_blank" rel="noopener noreferrer">about 30%</a> of accessibility issues. The rest require a human operating the interface the way a disabled user would. I used both.</p>
 
-        <div class="stats" style="grid-template-columns:1fr 1fr;">
+        <div class="stats" style="grid-template-columns:1fr 1fr 1fr;">
           <div class="stat-item"><span class="stat-val">VoiceOver</span> Navigated every page with Cmd+F5. Checked link announcements, heading rotor, form labels, carousel behaviour, and aria-expanded state.</div>
           <div class="stat-item"><span class="stat-val">Keyboard</span> Tabbed through all 14 pages without a mouse. Tested skip link, focus indicators, carousel controls, form submission, and modal focus traps.</div>
           <div class="stat-item"><span class="stat-val">DOM validation</span> Ran heading hierarchy checks across all pages. Verified no levels skipped after fixes.</div>
           <div class="stat-item"><span class="stat-val">Contrast</span> Measured every text colour against the background. Adjusted --muted and chart colours to meet 4.5:1 AA minimum.</div>
+          <div class="stat-item"><span class="stat-val">axe-core</span> Ran Deque axe-core 4.14 against every page. Flagged contrast on overlays, missing video captions, and link distinguishability.</div>
+          <div class="stat-item"><span class="stat-val">HTML_CodeSniffer</span> Ran pa11y with the WCAG2AA ruleset (same engine as WAVE). Caught a 1.07:1 contrast failure on the active filter tab.</div>
         </div>
       </div>
 
       <!-- AFTER -->
       <div class="section">
         <div class="section-num" id="after">After</div>
-        <p>Ten fixes across 11 files. Each one traces directly to a test failure.</p>
+        <p>Ten manual fixes across 11 files. Each one traces directly to a test failure.</p>
 
         <h2>What changed</h2>
         <div class="compare">
@@ -156,6 +160,30 @@
         <p>VoiceOver reads one testimonial at a time. Skip link holds focus. Form fields announce their labels. The menu button says "expanded" and "collapsed". Every card is a single tab stop with the project name as its accessible name.</p>
       </div>
 
+      <!-- AUTOMATED -->
+      <div class="section">
+        <div class="section-num" id="automated">Automated</div>
+        <p>After fixing the manual findings, I ran <strong><em>axe-core</em></strong> (Deque) and <strong><em>HTML_CodeSniffer</em></strong> (pa11y, the engine behind WAVE) against every page. Automated tools found four issues manual testing missed.</p>
+
+        <h2>What the scanners found</h2>
+        <div class="compare">
+          <div class="compare-header"><span>issue</span><span>tool / WCAG criterion</span></div>
+          <div class="compare-row"><span>Active filter tab had near-white text (#f5f5f3) with no background. Contrast 1.07:1 against the pill surface.</span><span>HTML_CodeSniffer · 1.4.3 Contrast</span></div>
+          <div class="compare-row"><span>Nine muted, looping videos across six pages had no caption track. axe flagged every one.</span><span>axe-core · 1.2.2 Captions</span></div>
+          <div class="compare-row"><span>Inline link in body text relied on colour alone to distinguish it from surrounding text.</span><span>axe-core · 1.4.1 Use of Color</span></div>
+          <div class="compare-row"><span>Next-project arrow used --muted colour. axe could not confirm contrast against the tinted background.</span><span>axe-core · 1.4.3 Contrast (needs review)</span></div>
+        </div>
+
+        <h2>What changed</h2>
+        <div class="compare">
+          <div class="compare-header"><span>before</span><span>after</span></div>
+          <div class="compare-row"><span>Active tab: colour only, no background</span><span>Active tab gets background: var(--text), guaranteeing contrast regardless of slider position</span></div>
+          <div class="compare-row"><span>Decorative videos flagged for missing captions</span><span>Muted ambient videos marked aria-hidden="true". Demo video with controls gets a caption track.</span></div>
+          <div class="compare-row"><span>Inline links distinguished by colour alone</span><span>All .doc section links get text-decoration: underline</span></div>
+          <div class="compare-row"><span>Next-project arrow: color var(--muted)</span><span>Arrow colour changed to var(--text) for unambiguous contrast</span></div>
+        </div>
+      </div>
+
       <!-- LESSONS -->
       <div class="section">
         <div class="section-num" id="lessons">Lessons</div>
@@ -163,8 +191,8 @@
         <p>I used landmarks, aria-labels, and focus-visible from day one. The form still failed multiple criteria because I never tabbed through it with a screen reader. Good defaults are not a substitute for testing.</p>
         <h2>Opacity is not hiding</h2>
         <p>Setting opacity to zero hides content visually. VoiceOver ignores opacity entirely. If a screen reader should not read something, it needs aria-hidden or display:none.</p>
-        <h2>Automated tools find the easy stuff</h2>
-        <p>A scanner would have caught the contrast issues and maybe the missing labels. It would not have caught the skip link losing focus, the carousel announcing two quotes, or the card link target mismatch. Manual testing with assistive tech found all three.</p>
+        <h2>Automated and manual testing catch different things</h2>
+        <p>axe-core and HTML_CodeSniffer caught a contrast failure and link distinguishability issue that I missed by eye. Manual testing with VoiceOver caught the skip link losing focus, the carousel announcing two quotes, and the card link target mismatch that no scanner would flag. Neither approach is enough on its own.</p>
       </div>
 
       <p style="max-width:65ch;margin:0 auto 32px;">Keyboard and screen reader testing is part of how I work now, not a one-off audit. Every page I ship gets tabbed through and read aloud before it goes live.</p>
